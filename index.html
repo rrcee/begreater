@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rishi's Spider-Man Miles Morales Fan Page</title>
+    
+    <!-- Fonts: Bungee (Graffiti/Header) & Roboto Mono (Body/Technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons (SVGs) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Custom Color Palette based on user input */
+            --miles-red: #BF0426;      /* Deep, primary red */
+            --miles-blue-accent: #172D44; /* Deep Blue/Black accent */
+            --main-background: #0A0E17; /* True black background */
+            --glass-base: #161616;     /* Base for glass effect */
+            --miles-highlight: #F0F0F0; /* Clean White/Light Grey for contrast */
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace; /* New Font */
+            background-color: var(--main-background);
+            overflow: hidden;
+            color: white;
+            transition: background-color 0.5s;
+        }
+
+        /* --- DYNAMIC BLURRED BACKGROUND --- */
+        #blurred-bg {
+            position: fixed;
+            inset: -50px; 
+            filter: blur(60px) brightness(0.6);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            transition: background-image 1.5s ease-in-out, opacity 0.5s;
+            z-index: -2;
+        }
+
+        /* --- GLASS & LAYOUT --- */
+        .glass-panel {
+            background: rgba(var(--glass-base-r), var(--glass-base-g), var(--glass-base-b), 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .font-graffiti {
+            font-family: 'Bungee', cursive; /* New Font */
+        }
+
+        /* --- LIQUID BUTTON STYLE --- */
+        .liquid-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+            border: 2px solid var(--miles-red);
+            background-color: var(--miles-blue-accent);
+            font-weight: 700;
+        }
+
+        .liquid-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: var(--miles-red); 
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.6s ease-out;
+            z-index: -1;
+        }
+        
+        .liquid-button:hover::before {
+            transform: translate(-50%, -50%) scale(30);
+            opacity: 1;
+        }
+
+        .liquid-button:hover {
+            color: var(--main-background); 
+            border-color: var(--miles-red); 
+            box-shadow: 0 0 25px var(--miles-red); 
+        }
+        
+        /* --- ANIMATIONS --- */
+        .image-transition {
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+        
+        .spider-spin {
+            animation: spin 1.5s cubic-bezier(0.2, 0.8, 0.6, 1) infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Graffiti effect on title */
+        .graffiti-glow {
+            text-shadow: 
+                3px 3px 0 var(--miles-blue-accent), /* Strong dark outline for contrast */
+                -3px -3px 0 var(--miles-red),      /* Red accent outline */
+                0 0 15px rgba(255, 255, 255, 0.5); /* Subtle white glow */
+        }
+
+        /* Image Focus/Hover Effect */
+        #current-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 25px var(--miles-red), 0 0 5px var(--miles-highlight);
+        }
+
+        /* Photo Index HUD Style */
+        .hud-index {
+            background-color: var(--miles-blue-accent);
+            border-left: 3px solid var(--miles-red);
+            padding: 0.5rem 0.75rem;
+        }
+        
+        /* Focus Ring and initial state */
+        .focus-ring {
+            border: 2px solid var(--miles-red); 
+            box-shadow: 0 0 10px rgba(191, 4, 38, 0.7); 
+        }
+        
+        /* Utility for converting hex to RGB for dynamic transparency */
+        .bg-hex-to-rgb {
+            --glass-base-r: 22;
+            --glass-base-g: 22;
+            --glass-base-b: 22;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center p-2 md:p-8 bg-hex-to-rgb">
+
+    <!-- 1. Dynamic Blurred Background -->
+    <div id="blurred-bg" style="background-image: url('https://images.unsplash.com/photo-1605218427306-0220221af776?q=80&w=1920&auto=format&fit=crop');"></div>
+
+    <!-- 2. Main Glass Interface -->
+    <main class="relative w-full max-w-7xl h-[95vh] md:h-[90vh] glass-panel rounded-2xl flex flex-col overflow-hidden shadow-2xl ring-1 ring-white/10">
+        
+        <!-- Header Section -->
+        <header class="h-16 md:h-20 flex items-center justify-between px-4 md:px-8 border-b border-white/10 bg-black/50">
+            <div class="flex items-center gap-4">
+                <!-- Spider Icon -->
+                <div class="bg-[--miles-red] p-2 rounded-xl shadow-lg shadow-[--miles-red]/60 animate-pulse">
+                    <i data-lucide="spider" class="text-white w-6 h-6"></i>
+                </div>
+                <div>
+                    <!-- UPDATED HEADER FOR READABILITY -->
+                    <h1 id="main-title" class="font-graffiti text-xl md:text-3xl tracking-wider graffiti-glow text-[--miles-highlight]">
+                        RISHI'S SNAP GALLERY
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="flex gap-3">
+                <button onclick="toggleFullScreen()" class="liquid-button p-2 md:p-3 rounded-full text-white" title="Fullscreen">
+                    <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                </button>
+                <button id="download-btn" onclick="downloadPhoto()" class="liquid-button p-2 md:p-3 rounded-full text-white" title="Download Photo">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 relative flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- Left: The Viewport (Image Carousel) -->
+            <div class="flex-1 relative bg-black/60 group overflow-hidden flex items-center justify-center p-2 md:p-6" id="image-view">
+                
+                <!-- Photo Index Counter (Updated style) -->
+                <div id="photo-index" class="absolute top-4 left-4 z-10 hud-index text-white font-bold rounded-tr-lg rounded-br-lg text-xs md:text-sm shadow-xl tracking-wider opacity-0 transition-opacity duration-500">
+                    <span class="text-[--miles-highlight]">SNAP 0 / 0</span> <span class="text-[--miles-red] font-graffiti text-xs ml-2">#VENOM</span>
+                </div>
+
+                <!-- Loading State / Initial Prompt -->
+                <div id="loader" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[--main-background]/90 backdrop-blur-md transition-opacity duration-500">
+                    <i data-lucide="loader" class="spider-spin text-[--miles-red] w-10 h-10 mb-4"></i>
+                    <p class="font-graffiti text-xl text-white graffiti-glow text-center">
+                        LOADING SNAPS...<br>
+                        <span class="text-sm font-sans font-light text-gray-400 mt-2 block" id="loader-message">
+                            (Swipe or use Arrow keys to navigate!)
+                        </span>
+                    </p>
+                </div>
+
+                <!-- Main Image -->
+                <img id="current-image" src="" class="max-w-full max-h-full object-contain shadow-2xl rounded-lg image-transition opacity-0 transform scale-95 focus-ring" alt="Spidey Snap" onload="onImageLoad()" onerror="onImageError()">
+
+                <!-- Navigation Overlay (Arrows) -->
+                <button onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 md:p-4 liquid-button rounded-full text-white transition-all z-10 opacity-70 group-hover:opacity-100">
+                    <i data-lucide="arrow-left" class="w-5 h-5 md:w-6 md:h-6"></i>
+                </button>
+                <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 md:p-4 liquid-button rounded-full text-white transition-all z-10 opacity-70 group-hover:opacity-100">
+                    <i data-lucide="arrow-right" class="w-5 h-5 md:w-6 md:h-6"></i>
+                </button>
+            </div>
+
+            <!-- Right: Sidebar Info (Glass Panel) -->
+            <div id="ui-overlay" class="w-full md:w-96 border-t md:border-t-0 md:border-l border-white/10 bg-black/40 backdrop-blur-md p-6 flex flex-col justify-between overflow-y-auto transition-opacity duration-300">
+                
+                <!-- Top Info -->
+                <div class="space-y-6">
+                    <!-- Photo Title & Description -->
+                    <div class="space-y-4 border-b border-[--miles-red]/50 pb-4">
+                        <div class="flex items-center gap-2">
+                            <!-- User Avatar -->
+                            <img src="https://ui-avatars.com/api/?name=Rishi&background=BF0426&color=F0F0F0" class="w-10 h-10 rounded-full border-2 border-[--miles-highlight] shadow-xl">
+                            <span class="text-sm font-bold text-gray-200">rishi_snaps</span>
+                        </div>
+
+                        <h2 id="caption-title" class="text-4xl font-graffiti text-[--miles-red] leading-tight graffiti-glow min-h-[3rem]">
+                            Welcome, Web-Head!
+                        </h2>
+                        
+                        <p id="caption-desc" class="text-sm text-gray-300 font-light leading-relaxed">
+                            This is your personal Miles Morales Fan Gallery. Navigate with the arrows or swipe to see your captured moments.
+                        </p>
+                    </div>
+
+                    <!-- Photo Metadata (Simplified) -->
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-bold text-[--miles-red] border-b-2 border-[--miles-red]/50 pb-2">SNAP PARAMETERS</h3>
+                        
+                        <!-- Device -->
+                        <div class="flex items-center justify-between text-sm text-gray-400">
+                            <span class="flex items-center gap-2"><i data-lucide="camera" class="w-4 h-4 text-[--miles-red]"></i> Device:</span>
+                            <span id="metadata-device" class="font-mono text-white">Asus FX505DT</span>
+                        </div>
+                        
+                        <!-- Mode -->
+                        <div class="flex items-center justify-between text-sm text-gray-400">
+                            <span class="flex items-center gap-2"><i data-lucide="scan" class="w-4 h-4 text-[--miles-red]"></i> Mode:</span>
+                            <span id="metadata-mode" class="font-mono text-white">Photo Mode 2.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Signature -->
+                <div class="pt-6 mt-auto border-t border-white/10 text-center">
+                    <p class="font-graffiti text-[--miles-red] text-xl">#BeGreater</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Decoration -->
+    <div class="fixed bottom-8 right-8 hidden md:flex gap-2 font-graffiti text-white/10 text-4xl select-none pointer-events-none z-[-1]">
+        <span>VENOM POWER</span>
+    </div>
+
+    <script>
+        // --- IMAGE CONFIGURATION ---
+        const maxImages = 46; 
+        let localImages = [];
+        
+        // Generates up to 46 potential filenames
+        for (let i = 1; i <= maxImages; i++) {
+            localImages.push(`images/${i}.jpg`);
+        }
+        
+        // --- SETUP DATA ---
+        let gallery = [];
+        let currentIndex = 0;
+        
+        // Create gallery items with metadata
+        const actualImages = localImages.map((src, i) => ({
+            url: src,
+            title: `Miles Snap #${i + 1}`,
+            // Simplified description since Location/Suit/Filter are removed
+            desc: `A dynamic moment captured on the streets of New York, powered by Venom energy!`,
+            device: "Asus FX505DT",
+            mode: "Photo Mode 2.0", // Re-added the mode field
+            isActualImage: false 
+        }));
+
+        // Fallback placeholder item (used as the first welcome slide)
+        const initialItem = {
+            url: 'https://images.unsplash.com/photo-1605218427306-0220221af776?q=80&w=1920&auto=format&fit=crop', 
+            title: "WELCOME TO THE FAN GALLERY", 
+            desc: `This gallery supports up to ${maxImages} files, named 1.jpg to ${maxImages}.jpg, in your 'images' folder. Use the sidebar for photo details.`,
+            device: "N/A",
+            mode: "N/A",
+            isActualImage: false
+        };
+        
+        // Combine initial slide with actual images
+        gallery = [initialItem, ...actualImages];
+        currentIndex = 1; // Start on the first generated image (images/1.jpg)
+        
+        // --- DOM ELEMENTS ---
+        const blurredBgEl = document.getElementById('blurred-bg');
+        const imgEl = document.getElementById('current-image');
+        const loader = document.getElementById('loader');
+        const titleEl = document.getElementById('caption-title');
+        const descEl = document.getElementById('caption-desc');
+        const deviceEl = document.getElementById('metadata-device');
+        const modeEl = document.getElementById('metadata-mode'); // Use modeEl for Photo Mode
+        const photoIndexEl = document.getElementById('photo-index');
+
+        // --- INIT ---
+        lucide.createIcons();
+        loadSlide(currentIndex);
+
+        // --- FUNCTIONS ---
+        function loadSlide(index) {
+            // Check boundaries and loop
+            currentIndex = (index + gallery.length) % gallery.length;
+
+            // Show loader / Hide image
+            loader.style.opacity = '1';
+            loader.style.zIndex = '20';
+            imgEl.style.opacity = '0';
+            imgEl.style.transform = 'scale(0.95)';
+            photoIndexEl.style.opacity = '0';
+            
+            // Allow smooth image transition
+            setTimeout(() => {
+                const item = gallery[currentIndex];
+                
+                // 1. Update Blurred Background 
+                blurredBgEl.style.backgroundImage = `url('${item.url}')`;
+                
+                // 2. Set Main Image Source
+                imgEl.src = item.url;
+                
+                // 3. Update Text & Metadata (Fade out for clean transition)
+                const elementsToUpdate = [titleEl, descEl, deviceEl, modeEl];
+                elementsToUpdate.forEach(el => el.style.opacity = '0');
+                
+                setTimeout(() => {
+                    titleEl.innerText = item.title;
+                    descEl.innerText = item.desc;
+                    deviceEl.innerText = item.device;
+                    modeEl.innerText = item.mode; // Update mode field
+                    
+                    elementsToUpdate.forEach(el => el.style.opacity = '1');
+                }, 300);
+
+            }, 300);
+        }
+
+        function updateIndexCounter(isError = false) {
+            // Only count "actual" photo indices, excluding the initial welcome slide (index 0)
+            const photoCount = gallery.length - 1; 
+            const photoIndex = currentIndex > 0 ? currentIndex : 0;
+            
+            let textContent;
+            if (currentIndex === 0) {
+                 textContent = `WELCOME`;
+            } else if (isError) {
+                 textContent = `ERROR: SNAP ${photoIndex} / ${photoCount}`;
+            } else {
+                 textContent = `SNAP ${photoIndex} / ${photoCount}`;
+            }
+            
+            // Use innerHTML to style the SNAP count part separately
+            const indexHtml = `<span class="text-[--miles-highlight]">${textContent}</span> <span class="text-[--miles-red] font-graffiti text-xs ml-2">#VENOM</span>`;
+            photoIndexEl.innerHTML = indexHtml;
+
+
+            // Show the counter if it's not the initial transition
+            if (loader.style.opacity === '0') {
+                 photoIndexEl.style.opacity = '1';
+            }
+        }
+
+
+        function onImageLoad() {
+            // This runs when the image (whether local or placeholder) successfully loads.
+            const currentItem = gallery[currentIndex];
+            currentItem.isActualImage = !currentItem.url.includes('placehold.co') && !currentItem.url.includes('unsplash.com');
+
+
+            loader.style.opacity = '0';
+            setTimeout(() => { loader.style.zIndex = '-1'; }, 300);
+            
+            imgEl.style.opacity = '1';
+            imgEl.style.transform = 'scale(1)';
+            
+            updateIndexCounter(false);
+        }
+
+        function onImageError() {
+            // This runs if a local image file (e.g., images/1.jpg) cannot be found.
+            
+            const fileIndex = currentIndex; 
+            
+            // Define a temporary error item based on the current gallery item structure
+            const errorItem = {
+                url: `https://placehold.co/1920x1080/0A0E17/BF0426?text=FILE+NOT+FOUND%0A(images/${fileIndex}.jpg)`,
+                title: "Error: File Missing",
+                desc: `The image file 'images/${fileIndex}.jpg' could not be loaded. Please ensure the file is correctly named and uploaded.`,
+                device: "N/A",
+                mode: "N/A",
+                isActualImage: false
+            };
+            
+            // Update UI with error message immediately
+            titleEl.innerText = errorItem.title;
+            descEl.innerText = errorItem.desc;
+            deviceEl.innerText = errorItem.device;
+            modeEl.innerText = errorItem.mode;
+            
+            // Set the error image source (the placeholder URL)
+            imgEl.src = errorItem.url; 
+            
+            // Update the index counter with error state
+            updateIndexCounter(true);
+            
+            // If the error image (placeholder) loads, onImageLoad will run next, showing the image.
+        }
+
+        function nextImage() {
+            loadSlide(currentIndex + 1);
+        }
+
+        function prevImage() {
+            loadSlide(currentIndex - 1);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch((e) => {
+                        console.warn("Fullscreen permission denied by browser/iframe:", e);
+                        const message = "Cannot enter Fullscreen: Permission was denied. This is often restricted by the hosting environment.";
+                        showMessageBox(message);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().catch((e) => {
+                         console.warn("Exit fullscreen failed:", e);
+                    });
+                }
+            }
+        }
+        
+        function downloadPhoto() {
+            const currentItem = gallery[currentIndex];
+            // Check if the current item is an actual uploaded photo 
+            if (currentIndex === 0 || currentItem.url.includes('placehold.co') || currentItem.url.includes('unsplash.com')) {
+                 showMessageBox("Cannot download the default welcome screen or error placeholders. Please navigate to one of your uploaded photos (1.jpg to 46.jpg) to download it.");
+                 return;
+            }
+            
+            const link = document.createElement('a');
+            link.href = currentItem.url;
+            const filename = `spidey_snap_${currentIndex}.jpg`;
+            link.download = filename;
+            document.body.appendChild(link);
+            
+            try {
+                 link.click();
+            } catch (e) {
+                 console.error("Download failed:", e);
+                 showMessageBox("Download failed. This may be restricted by the browser for local files.");
+            }
+            document.body.removeChild(link);
+        }
+        
+        // Custom Message Box (replacing alert())
+        function showMessageBox(message) {
+            let msgBox = document.getElementById('message-box');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.id = 'message-box';
+                msgBox.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm';
+                msgBox.innerHTML = `
+                    <div class="glass-panel p-6 rounded-xl max-w-sm w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-50">
+                        <h4 class="font-bold text-lg text-[--miles-red]">SYSTEM ALERT - P.H.I.L.</h4>
+                        <p id="message-text" class="text-sm text-gray-300">${message}</p>
+                        <button onclick="document.getElementById('message-box').remove()" class="liquid-button w-full py-2 rounded-lg text-white">OK</button>
+                    </div>
+                `;
+                document.body.appendChild(msgBox);
+            } else {
+                document.getElementById('message-text').textContent = message;
+                msgBox.style.display = 'flex';
+            }
+        }
+
+
+        // --- INPUT HANDLING ---
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight') nextImage();
+            if(e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Touch swipe handling
+        let touchStartX = 0;
+        const touchZone = document.getElementById('image-view');
+        touchZone.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+        touchZone.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const threshold = 50;
+            if (touchEndX < touchStartX - threshold) nextImage(); // Swipe Left
+            if (touchEndX > touchStartX + threshold) prevImage(); // Swipe Right
+        });
+
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
